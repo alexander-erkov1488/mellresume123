@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>coolresume2009.com — Опыт и образование</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      line-height: 1.6;
+      color: #333;
+      background-color: #f8fafc;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+
+    .form-card {
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+      padding: 36px;
+    }
+
+    .form-header {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+
+    .form-header h1 {
+      font-size: 2rem;
+      color: #1e293b;
+      margin-bottom: 12px;
+    }
+
+    .form-header p {
+      color: #64748b;
+      font-size: 1.05rem;
+    }
+
+    .form-group {
+      margin-bottom: 36px;
+    }
+
+    .form-group-title {
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: #1e293b;
+      margin-bottom: 20px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .experience-item, .education-item {
+      background: #f8fafc;
+      border-radius: 10px;
+      padding: 20px;
+      margin-bottom: 20px;
+      position: relative;
+    }
+
+    .delete-btn {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #f87171;
+      color: white;
+      border: none;
+      font-weight: bold;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+    }
+
+    .delete-btn:hover {
+      background: #ef4444;
+    }
+
+    .row {
+      display: flex;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    @media (max-width: 600px) {
+      .row {
+        flex-direction: column;
+      }
+    }
+
+    .col {
+      flex: 1;
+    }
+
+    .form-label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 600;
+      color: #334155;
+      font-size: 0.95rem;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 12px 14px;
+      font-size: 1rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      background-color: #fff;
+      transition: border-color 0.2s;
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: #3b82f6;
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+    }
+
+    textarea.form-control {
+      min-height: 100px;
+      resize: vertical;
+    }
+
+    .btn-add {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: none;
+      border: 2px dashed #cbd5e1;
+      border-radius: 8px;
+      padding: 12px 16px;
+      font-size: 1rem;
+      color: #64748b;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s;
+      width: 100%;
+      margin-top: 8px;
+    }
+
+    .btn-add:hover {
+      border-color: #3b82f6;
+      color: #3b82f6;
+      background: #eff6ff;
+    }
+
+    .btn-group {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 30px;
+    }
+
+    .btn {
+      padding: 14px 28px;
+      font-size: 1.05rem;
+      font-weight: 600;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-back {
+      background-color: #e2e8f0;
+      color: #475569;
+    }
+
+    .btn-next {
+      background-color: #3b82f6;
+      color: white;
+    }
+
+    .btn:hover {
+      opacity: 0.92;
+      transform: translateY(-2px);
+    }
+
+    .btn:active {
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="form-card">
+      <div class="form-header">
+        <h1>Опыт и образование</h1>
+        <p>Добавьте места работы и обучения — это ключевые разделы для большинства работодателей.</p>
+      </div>
+
+      <form id="step3Form">
+        <div class="form-group">
+          <h2 class="form-group-title">Опыт работы</h2>
+          <div id="experienceList">
+            <div class="experience-item">
+              <button type="button" class="delete-btn">&times;</button>
+              <div class="row">
+                <div class="col">
+                  <label class="form-label">Компания</label>
+                  <input type="text" class="form-control" placeholder="ООО «Прогресс»" >
+                </div>
+                <div class="col">
+                  <label class="form-label">Должность</label>
+                  <input type="text" class="form-control" placeholder="Маркетолог" >
+                </div>
+              </div>
+              <div class="row">
+                <div class="col">
+                  <label class="form-label">Начало (ММ.ГГГГ)</label>
+                  <input type="text" class="form-control" placeholder="03.2021" maxlength="7">
+                </div>
+                <div class="col">
+                  <label class="form-label">Окончание (ММ.ГГГГ или «по н.в.»)</label>
+                  <input type="text" class="form-control" placeholder="по н.в." maxlength="10">
+                </div>
+              </div>
+              <div>
+                <label class="form-label">Описание (обязанности, достижения)</label>
+                <textarea class="form-control" placeholder="— Запускал рекламные кампании в Яндекс.Директ и Google Ads&#10;— Увеличил конверсию на 40% за 6 месяцев"></textarea>
+              </div>
+            </div>
+          </div>
+          <button type="button" id="addExperienceBtn" class="btn-add">+ Добавить место работы</button>
+        </div>
+
+        <div class="form-group">
+          <h2 class="form-group-title">Образование</h2>
+          <div id="educationList">
+            <div class="education-item">
+              <button type="button" class="delete-btn">&times;</button>
+              <div class="row">
+                <div class="col">
+                  <label class="form-label">Учебное заведение *</label>
+                  <input type="text" class="form-control" placeholder="МГУ им. Ломоносова" required>
+                </div>
+                <div class="col">
+                  <label class="form-label">Специальность / факультет</label>
+                  <input type="text" class="form-control" placeholder="Факультет журналистики">
+                </div>
+              </div>
+              <div class="row">
+                <div class="col">
+                  <label class="form-label">Год поступления</label>
+                  <input type="number" class="form-control" placeholder="2018" min="1975" max="2030">
+                </div>
+                <div class="col">
+                  <label class="form-label">Год окончания</label>
+                  <input type="number" class="form-control" placeholder="2022" min="1975" max="2030">
+                </div>
+              </div>
+              <div>
+                <label class="form-label">Степень / диплом</label>
+                <input type="text" class="form-control" placeholder="Бакалавр">
+              </div>
+            </div>
+          </div>
+          <button type="button" id="addEducationBtn" class="btn-add">+ Добавить образование</button>
+        </div>
+
+        <div class="btn-group">
+          <button type="button" class="btn btn-back" onclick="window.location.href='step2.html'">← Назад</button>
+          <button type="submit" class="btn btn-next">Выбрать шаблон →</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const experienceList = document.getElementById('experienceList');
+    const educationList = document.getElementById('educationList');
+    const addExperienceBtn = document.getElementById('addExperienceBtn');
+    const addEducationBtn = document.getElementById('addEducationBtn');
+    const form = document.getElementById('step3Form');
+
+    function createExperienceItem() {
+      const div = document.createElement('div');
+      div.className = 'experience-item';
+      div.innerHTML = `
+        <button type="button" class="delete-btn">&times;</button>
+        <div class="row">
+          <div class="col">
+            <label class="form-label">Компания *</label>
+            <input type="text" class="form-control" required>
+          </div>
+          <div class="col">
+            <label class="form-label">Должность *</label>
+            <input type="text" class="form-control" required>
+          </div>
+        </div>
+        <div class="row">
+          <div class="col">
+            <label class="form-label">Начало (ММ.ГГГГ)</label>
+            <input type="text" class="form-control" placeholder="03.2021" maxlength="7">
+          </div>
+          <div class="col">
+            <label class="form-label">Окончание (ММ.ГГГГ или «по н.в.»)</label>
+            <input type="text" class="form-control" placeholder="по н.в." maxlength="10">
+          </div>
+        </div>
+        <div>
+          <label class="form-label">Описание (обязанности, достижения)</label>
+          <textarea class="form-control" placeholder="— Задача 1\n— Результат 2"></textarea>
+        </div>
+      `;
+      attachDeleteHandler(div);
+      return div;
+    }
+
+    function createEducationItem() {
+      const div = document.createElement('div');
+      div.className = 'education-item';
+      div.innerHTML = `
+        <button type="button" class="delete-btn">&times;</button>
+        <div class="row">
+          <div class="col">
+            <label class="form-label">Учебное заведение *</label>
+            <input type="text" class="form-control" required>
+          </div>
+          <div class="col">
+            <label class="form-label">Специальность / факультет</label>
+            <input type="text" class="form-control">
+          </div>
+        </div>
+        <div class="row">
+          <div class="col">
+            <label class="form-label">Год поступления</label>
+            <input type="number" class="form-control" min="1950" max="2030">
+          </div>
+          <div class="col">
+            <label class="form-label">Год окончания</label>
+            <input type="number" class="form-control" min="1950" max="2030">
+          </div>
+        </div>
+        <div>
+          <label class="form-label">Степень / диплом</label>
+          <input type="text" class="form-control" placeholder="Бакалавр">
+        </div>
+      `;
+      attachDeleteHandler(div);
+      return div;
+    }
+
+    function attachDeleteHandler(item) {
+      const btn = item.querySelector('.delete-btn');
+      btn.addEventListener('click', () => {
+        if (item.parentElement.children.length > 1 || confirm('Вы действительно хотите удалить?')) {
+          item.remove();
+        }
+      });
+    }
+
+    addExperienceBtn.addEventListener('click', () => experienceList.appendChild(createExperienceItem()));
+    addEducationBtn.addEventListener('click', () => educationList.appendChild(createEducationItem()));
+
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      const experience = [];
+      let hasValidExperience = false;
+      document.querySelectorAll('.experience-item').forEach(item => {
+        const company = item.querySelectorAll('input')[0].value.trim();
+        const position = item.querySelectorAll('input')[1].value.trim();
+        if (company && position) {
+          hasValidExperience = true;
+          experience.push({
+            company,
+            position,
+            startDate: item.querySelectorAll('input')[2].value.trim(),
+            endDate: item.querySelectorAll('input')[3].value.trim(),
+            description: item.querySelector('textarea').value.trim()
+          });
+        }
+      });
+
+      const education = [];
+      let hasValidEducation = false;
+      document.querySelectorAll('.education-item').forEach(item => {
+        const institution = item.querySelectorAll('input')[0].value.trim();
+        if (institution) {
+          hasValidEducation = true;
+          education.push({
+            institution,
+            faculty: item.querySelectorAll('input')[1].value.trim(),
+            startYear: item.querySelectorAll('input[type="number"]')[0]?.value || '',
+            endYear: item.querySelectorAll('input[type="number"]')[1]?.value || '',
+            degree: item.querySelectorAll('input')[2].value.trim()
+          });
+        }
+      });
+
+      if (!hasValidExperience && !hasValidEducation) {
+        alert('Добавьте хотя бы одно место работы или учёбы.');
+        return;
+      }
+
+      const step3Data = { experience, education };
+      localStorage.setItem('resumeStep3', JSON.stringify(step3Data));
+
+      const fullData = {
+        ...JSON.parse(localStorage.getItem('resumeStep1') || '{}'),
+        ...JSON.parse(localStorage.getItem('resumeStep2') || '{}'),
+        ...step3Data
+      };
+      localStorage.setItem('resumeDraft', JSON.stringify(fullData));
+
+      window.location.href = 'step4.html';
+    });
+
+    document.querySelectorAll('.experience-item, .education-item').forEach(attachDeleteHandler);
+  });
+  </script>
+</body>
+</html>

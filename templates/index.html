@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>coolresume2009.com — Шаблоны резюме</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      line-height: 1.6;
+      color: #333;
+      background-color: #fafafa;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 40px;
+      padding: 30px 0;
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      margin-bottom: 16px;
+      color: #222;
+    }
+
+    .subtitle {
+      font-size: 1.2rem;
+      color: #666;
+      max-width: 700px;
+      margin: 0 auto 24px;
+    }
+
+    .templates-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 24px;
+      margin-bottom: 60px;
+    }
+
+    .template-card {
+      background: #fff;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      transition: transform 0.2s;
+    }
+
+    .template-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .template-img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .template-title {
+      padding: 16px;
+      font-weight: 600;
+      font-size: 1.2rem;
+      text-align: center;
+      color: #222;
+    }
+
+    .examples-section {
+      background: #fff;
+      border-radius: 8px;
+      padding: 32px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+      margin-bottom: 40px;
+    }
+
+    .examples-section h2 {
+      font-size: 1.8rem;
+      margin-bottom: 24px;
+      color: #222;
+    }
+
+    .example-item {
+      margin-bottom: 40px;
+    }
+
+    .example-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .example-header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .example-img {
+      width: 120px;
+      height: 160px;
+      object-fit: cover;
+      border-radius: 4px;
+      background-color: #eee;
+    }
+
+    .example-title {
+      font-size: 1.4rem;
+      font-weight: 600;
+    }
+
+    .example-download {
+      display: inline-block;
+      margin-top: 8px;
+      color: #0066cc;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .example-download:hover {
+      text-decoration: underline;
+    }
+
+    .example-desc {
+      color: #555;
+      margin-top: 12px;
+    }
+
+    .note {
+      font-style: italic;
+      color: #888;
+      margin-top: 20px;
+      font-size: 0.9rem;
+    }
+    .cta-section {
+      text-align: center;
+      margin: 40px 0 60px;
+    }
+
+    .cta-button {
+      display: inline-block;
+      padding: 14px 32px;
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: #fff;
+      background-color: #0066cc;
+      border: none;
+      border-radius: 6px;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color 0.3s, transform 0.2s;
+    }
+
+    .cta-button:hover {
+      background-color: #0055aa;
+      transform: translateY(-2px);
+    }
+
+    .cta-button:active {
+      transform: translateY(0);
+    }
+
+    @media (max-width: 600px) {
+      .templates-grid {
+        grid-template-columns: 1fr;
+      }
+      .example-header {
+        flex-direction: column;
+        text-align: center;
+      }
+      .example-img {
+        width: 100%;
+        max-width: 200px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Шаблоны резюме</h1>
+      <p class="subtitle">
+        Создайте резюме по готовому профессиональному шаблону.
+      </p>
+      <p>Хотите увидеть, как выглядят наши шаблоны? Прокрутите вниз — там вы найдёте примеры резюме для вдохновения.</p>
+    </header>
+
+    <div class="templates-grid" id="templatesGrid">
+      <!-- Шаблоны будут здесь -->
+    </div>
+
+    <div class="cta-section">
+      <a href="editor.html" class="cta-button">Создать резюме</a>
+    </div>
+
+    <div class="examples-section">
+      <h2>Образцы резюме, которые Вас вдохновят</h2>
+      <p>
+          Составление резюме - непростая задача. У нас всё гораздо проще. С нашими шаблонами остается лишь ввести информацию в соответствующие поля.
+      </p>
+      <p class="note">
+        *Чтобы увеличить образец резюме, кликните на его изображение. Ссылка под изображением позволяет скачать резюме.
+      </p>
+
+      <div class="example-item">
+        <div class="example-header">
+          <div class="example-img"></div>
+          <div>
+            <div class="example-title">Ведущий маркетолог — шаблон Auckland</div>
+            <a href="#" class="example-download">Скачать этот образец резюме — студент</a>
+          </div>
+        </div>
+        <p class="example-desc">
+          Наталья – учиться на факультете в области маркетинга. Вероятно, она хорошо знает, как правильно преподнести себя в резюме.
+          Но для этого не обязательно быть маркетологом. Шаблон Auckland поможет с этим.
+        </p>
+      </div>
+
+      <div class="example-item">
+        <div class="example-header">
+          <div class="example-img"></div>
+          <div>
+            <div class="example-title">Веб-разработчик — шаблон Edinburgh</div>
+            <a href="#" class="example-download">Скачать этот образец резюме — веб-разработчик</a>
+          </div>
+        </div>
+        <p class="example-desc">
+          Владимир составил своё резюме с помощью современного шаблона Edinburgh в приятной для глаз синей палитре.
+          Он дополнил его фотографией, однако это необязательно — шаблон автоматически настраивается при отсутствии фото.
+        </p>
+      </div>
+
+      <div class="example-item">
+        <div class="example-header">
+          <div class="example-img"></div>
+          <div>
+            <div class="example-title">Косметолог — шаблон Otago</div>
+            <a href="#" class="example-download">Скачать этот образец резюме — школьник</a>
+          </div>
+        </div>
+        <p class="example-desc">
+          Ирина – ученица 10 класса. Но это не мешает ей создать полноценное резюме.
+          Резюме Ирины оформлено в лаконичном шаблоне Otago с маленьким фото в верхнем левом углу, которое не отвлекает внимание от остальной части резюме.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const templates = [
+      { name: 'Auckland' },
+      { name: 'Edinburgh' },
+      { name: 'Princeton' },
+      { name: 'Otago' }
+    ];
+
+    const grid = document.getElementById('templatesGrid');
+    templates.forEach(tmpl => {
+      const card = document.createElement('div');
+      card.className = 'template-card';
+      card.innerHTML = `
+        <img src="${tmpl.name}.png" alt="${tmpl.name}" class="template-img">
+        <div class="template-title">${tmpl.name}</div>
+      `;
+      grid.appendChild(card);
+    });
+  </script>
+</body>
+</html>

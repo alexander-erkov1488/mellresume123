@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>coolresume2009.com — Создание резюме</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+      line-height: 1.6;
+      color: #333;
+      background-color: #f8fafc;
+    }
+
+    .container {
+      max-width: 700px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+
+    .form-card {
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+      padding: 36px;
+    }
+
+    .form-header {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+
+    .form-header h1 {
+      font-size: 2rem;
+      color: #1e293b;
+      margin-bottom: 12px;
+    }
+
+    .form-header p {
+      color: #64748b;
+      font-size: 1.05rem;
+    }
+
+    .form-row {
+      margin-bottom: 24px;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 600;
+      color: #334155;
+      font-size: 0.95rem;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 14px 16px;
+      font-size: 1rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      background-color: #f8fafc;
+      transition: border-color 0.2s, background-color 0.2s;
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: #3b82f6;
+      background-color: #fff;
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+    }
+
+    /* Двойной столбец для имени/фамилии и индекса/города */
+    .row {
+      display: flex;
+      gap: 16px;
+    }
+
+    .col {
+      flex: 1;
+    }
+
+    @media (max-width: 600px) {
+      .row {
+        flex-direction: column;
+        gap: 20px;
+      }
+
+      .form-card {
+        padding: 24px 20px;
+      }
+
+      .form-header h1 {
+        font-size: 1.6rem;
+      }
+    }
+
+    .btn-group {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .btn {
+      padding: 14px 28px;
+      font-size: 1.05rem;
+      font-weight: 600;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-back {
+      background-color: #e2e8f0;
+      color: #475569;
+    }
+
+    .btn-next {
+      background-color: #3b82f6;
+      color: white;
+    }
+
+    .btn:hover {
+      opacity: 0.92;
+      transform: translateY(-2px);
+    }
+
+    .btn:active {
+      transform: translateY(0);
+    }
+
+    /* Опционально: подсветка обязательных полей */
+    .form-group.required label::after {
+      content: " *";
+      color: #e11d48;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="form-card">
+      <div class="form-header">
+        <h1>Создание резюме</h1>
+        <p>Заполните основную информацию — она будет в шапке вашего резюме</p>
+      </div>
+
+      <form id="resumeForm">
+        <!-- Имя + Фамилия -->
+        <div class="form-row">
+          <div class="row">
+            <div class="col">
+              <div class="form-group required">
+                <label for="firstName">Имя</label>
+                <input type="text" id="firstName" name="firstName" class="form-control" placeholder="Иван">
+              </div>
+            </div>
+            <div class="col">
+              <div class="form-group required">
+                <label for="lastName">Фамилия</label>
+                <input type="text" id="lastName" name="lastName" class="form-control" placeholder="Иванов">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Email + Телефон -->
+        <div class="form-row">
+          <div class="form-group required">
+            <label for="email">Адрес электронной почты</label>
+            <input type="email" id="email" name="email" class="form-control" placeholder="The_lupa@ya.ru">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="phone">Номер телефона</label>
+            <input type="tel" id="phone" name="phone" class="form-control" placeholder="+7 (900) 000-00-00">
+          </div>
+        </div>
+
+        <!-- Адрес -->
+        <div class="form-row">
+          <div class="form-group required">
+            <label for="street">Адрес (улица, дом, квартира)</label>
+            <input type="text" id="street" name="street" class="form-control" placeholder="ул. Ленина, д. 10, кв. 5" required>
+          </div>
+        </div>
+
+        <!-- Почтовый индекс + Город -->
+        <div class="form-row">
+          <div class="row">
+            <div class="col">
+              <div class="form-group required">
+                <label for="postcode">Почтовый индекс</label>
+                <input type="text" id="postcode" name="postcode" class="form-control" placeholder="123456" required>
+              </div>
+            </div>
+            <div class="col">
+              <div class="form-group required">
+                <label for="city">Город / населенный пункт</label>
+                <input type="text" id="city" name="city" class="form-control" placeholder="д. Капустино">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Кнопки -->
+        <div class="btn-group">
+          <button type="button" class="btn btn-back" onclick="window.location.href = 'index.html'">← Назад</button>
+          <button type="submit" class="btn btn-next">Далее →</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+  document.getElementById('resumeForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+
+    // Сбор данных (опционально — можно сохранить в localStorage позже)
+    const data = {
+      firstName: document.getElementById('firstName').value.trim(),
+      lastName: document.getElementById('lastName').value.trim(),
+      email: document.getElementById('email').value.trim(),
+      phone: document.getElementById('phone').value.trim(),
+      street: document.getElementById('street').value.trim(),
+      postcode: document.getElementById('postcode').value.trim(),
+      city: document.getElementById('city').value.trim()
+    };
+
+    // Сохраняем данные в localStorage, чтобы step2.html мог их использовать
+    localStorage.setItem('resumeStep1', JSON.stringify(data));
+
+    // Переход на следующую страницу — БЕЗ задержек и алертов
+    window.location.href = 'step2.html';
+  });
+</script>
+</body>
+</html>

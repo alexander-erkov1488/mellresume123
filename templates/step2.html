@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>coolresume2009.com — Обо мне и навыки</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      line-height: 1.6;
+      color: #333;
+      background-color: #f8fafc;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+
+    .form-card {
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+      padding: 36px;
+    }
+
+    .form-header {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+
+    .form-header h1 {
+      font-size: 2rem;
+      color: #1e293b;
+      margin-bottom: 12px;
+    }
+
+    .form-header p {
+      color: #64748b;
+      font-size: 1.05rem;
+    }
+
+    .form-group {
+      margin-bottom: 28px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 10px;
+      font-weight: 600;
+      color: #334155;
+      font-size: 1.1rem;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 14px 16px;
+      font-size: 1rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      background-color: #f8fafc;
+      transition: border-color 0.2s, background-color 0.2s;
+      resize: vertical;
+      min-height: 120px;
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: #3b82f6;
+      background-color: #fff;
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+    }
+
+    /* Skills section */
+    .skills-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-top: 12px;
+    }
+
+    .skill-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px;
+      background: #f1f5f9;
+      border-radius: 8px;
+    }
+
+    .skill-input {
+      flex: 1;
+      padding: 8px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font-size: 1rem;
+    }
+
+    .skill-level {
+      display: flex;
+      gap: 4px;
+    }
+
+    .star {
+      width: 24px;
+      height: 24px;
+      cursor: pointer;
+      color: #cbd5e1;
+    }
+
+    .star.active {
+      color: #fbbf24;
+    }
+
+    .btn-add-skill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: none;
+      border: 2px dashed #cbd5e1;
+      border-radius: 8px;
+      padding: 12px 16px;
+      font-size: 1rem;
+      color: #64748b;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s;
+      width: 100%;
+    }
+
+    .btn-add-skill:hover {
+      border-color: #3b82f6;
+      color: #3b82f6;
+      background: #eff6ff;
+    }
+
+    .btn-group {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 30px;
+    }
+
+    .btn {
+      padding: 14px 28px;
+      font-size: 1.05rem;
+      font-weight: 600;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-back {
+      background-color: #e2e8f0;
+      color: #475569;
+    }
+
+    .btn-next {
+      background-color: #3b82f6;
+      color: white;
+    }
+
+    .btn:hover {
+      opacity: 0.92;
+      transform: translateY(-2px);
+    }
+
+    .btn:active {
+      transform: translateY(0);
+    }
+
+    @media (max-width: 600px) {
+      .form-card {
+        padding: 24px 16px;
+      }
+
+      .form-header h1 {
+        font-size: 1.6rem;
+      }
+
+      .btn-group {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="form-card">
+      <div class="form-header">
+        <h1>Обо мне и квалификация</h1>
+        <p>Расскажите о себе и своих профессиональных навыках — это поможет работодателю лучше понять вашу ценность.</p>
+      </div>
+
+      <form id="step2Form">
+        <!-- О себе -->
+        <div class="form-group">
+          <label for="about">Кратко о себе (личный профиль)</label>
+          <textarea
+            id="about"
+            name="about"
+            class="form-control"
+            placeholder="Например: целеустремлённый специалист с 3-летним опытом в digital-маркетинге. Умею запускать рекламные кампании с ROI > 300%. Стремлюсь к результату и постоянно учусь новому."></textarea>
+        </div>
+
+        <!-- Навыки -->
+        <div class="form-group">
+          <label>Профессиональные навыки</label>
+          <div class="skills-list" id="skillsList">
+            <!-- Пример навыка (можно удалить в продакшене) -->
+            <div class="skill-item">
+              <input type="text" class="skill-input" placeholder="Название навыка" required>
+              <div class="skill-level">
+                <span class="star active">★</span>
+                <span class="star active">★</span>
+                <span class="star active">★</span>
+                <span class="star">★</span>
+                <span class="star">★</span>
+              </div>
+            </div>
+          </div>
+
+          <button type="button" id="addSkillBtn" class="btn-add-skill">
+            + Добавить навык
+          </button>
+        </div>
+
+
+        <!-- Кнопки -->
+          <div class="btn-group">
+              <button type="button" class="btn btn-back" onclick="window.location.href = 'editor.html'">← Назад</button>
+              <button type="submit" class="btn btn-next">Далее →</button>
+          </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const skillsList = document.getElementById('skillsList');
+    const addSkillBtn = document.getElementById('addSkillBtn');
+
+    // Добавление нового навыка
+    addSkillBtn.addEventListener('click', () => {
+      const skillItem = document.createElement('div');
+      skillItem.className = 'skill-item';
+      skillItem.innerHTML = `
+        <input type="text" class="skill-input" placeholder="Название навыка" required>
+        <div class="skill-level">
+          <span class="star">★</span>
+          <span class="star">★</span>
+          <span class="star">★</span>
+          <span class="star">★</span>
+          <span class="star">★</span>
+        </div>
+        <button type="button" class="delete-skill-btn" style="
+          margin-left: 8px;
+          width: 24px;
+          height: 24px;
+          border-radius: 50%;
+          background: #f87171;
+          color: white;
+          border: none;
+          font-weight: bold;
+          cursor: pointer;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          font-size: 14px;
+        ">&times;</button>
+      `;
+      skillsList.appendChild(skillItem);
+
+      // Назначаем обработчики звёздочкам
+      initStars(skillItem.querySelectorAll('.star'));
+
+      // Обработчик удаления
+      skillItem.querySelector('.delete-skill-btn').addEventListener('click', () => {
+        skillItem.remove();
+      });
+    });
+
+    // Инициализация звёзд
+    function initStars(stars) {
+      stars.forEach((star, index) => {
+        star.addEventListener('click', () => {
+          stars.forEach((s, i) => s.classList.toggle('active', i <= index));
+        });
+      });
+    }
+
+    // Инициализация для изначальных звёзд
+    document.querySelectorAll('.star').forEach(star => {
+      star.addEventListener('click', function() {
+        const stars = Array.from(this.parentElement.querySelectorAll('.star'));
+        const index = stars.indexOf(this);
+        stars.forEach((s, i) => s.classList.toggle('active', i <= index));
+      });
+    });
+
+    // Отправка формы
+    document.getElementById('step2Form').addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      const about = document.getElementById('about').value.trim();
+      if (about.length < 10) {
+        alert('Поле «Кратко о себе» должно содержать хотя бы 10 символов.');
+        return;
+      }
+
+      const skills = [];
+      document.querySelectorAll('.skill-item').forEach(item => {
+        const name = item.querySelector('.skill-input').value.trim();
+        const level = item.querySelectorAll('.star.active').length;
+        if (name) skills.push({ name, level });
+      });
+
+      const step2Data = { about, skills };
+      localStorage.setItem('resumeStep2', JSON.stringify(step2Data));
+
+      // Объединяем с шагом 1 для удобства (опционально)
+      const step1Data = JSON.parse(localStorage.getItem('resumeStep1') || '{}');
+      const fullData = { ...step1Data, ...step2Data };
+      localStorage.setItem('resumeDraft', JSON.stringify(fullData));
+
+      // Перенаправляем на следующий шаг
+      window.location.href = 'step3.html';
+    });
+  });
+  </script>
+</body>
+</html>
